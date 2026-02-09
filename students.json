@@ -1,0 +1,32 @@
+[
+    {
+        "roll": "01",
+        "name": "Rohan Kumar Shrivastava",
+        "age": "21",
+        "course": "BCA"
+    },
+    {
+        "roll": "02",
+        "name": "Dhiraj Kumar",
+        "age": "20",
+        "course": "B.Sc IT"
+    },
+    {
+        "roll": "03",
+        "name": "Riya Kumari",
+        "age": "19",
+        "course": "BCA"
+    },
+    {
+        "roll": "04",
+        "name": "Sejal Singh",
+        "age": "20",
+        "course": "BCA"
+    },
+    {
+        "roll": "05",
+        "name": "Mansi Mishra",
+        "age": "21",
+        "course": "BCA"
+    }
+]
