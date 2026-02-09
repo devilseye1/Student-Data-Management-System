@@ -25,9 +25,30 @@ class StudentManager:
 
     def add_students(self):
         roll = input("Enter Roll Number: ")
+        if self.roll_exists(roll):
+            print("Roll Number already exists!\n")
+            return
+        
         name = input("Enter Name: ")
         age = input("Enter Age: ")
         course = input("Enter Course: ")
+        marks = []
+        for i in range (1,6):
+            while True:
+                try:
+                    mark = float(input("Enter marks for subject {i}: "))
+                    if 0 <= mark <= 100:
+                        marks.append(mark)
+                        break
+                    else:
+                        print("Marks must be between 0 to 100")
+
+                except:
+                    print("Invalid input! Enter Numeric value!")
+
+        total = sum(marks)
+        percentage = total/5
+        grade = self.calculate_grade(percentage)
 
 
         student = {
@@ -35,6 +56,10 @@ class StudentManager:
             "name": name,
             "age": age,
             "course": course,
+            "marks": marks,
+            "total": total,
+            "percentage": percentage,
+            "grade": grade,
         }
 
         self.students.append(student)
@@ -87,13 +112,69 @@ class StudentManager:
         roll = input("Enter Roll Number to Update: ")
         for student in self.students:
             if student["roll"] == roll:
+                print("Leave field blank to keep old value \n")
+
                 student["name"] = input("Enter New Name: ")
                 student["age"] = input("Enter Current Age: ")
                 student["course"] = input("Enter Updated Course: ")
+
+                choice = input("Do you want to update marks? (y/n): ").lower()
+                
+                if choice == "y":
+                    marks = []
+                    for i in range (1,6):
+                        while True:
+                            try:
+                                mark = float(input("Enter marks for subject {i}: "))
+                                if 0 <= mark <= 100:
+                                    marks.append(mark)
+                                    break
+                                else:
+                                    print("Marks must be between 0 to 100")
+
+                            except:
+                                print("Invalid input! Enter Numeric value!")
+
+                    total = sum(marks)
+                    percentage = total/5
+                    grade = self.calculate_grade(percentage)
+
+                    student["marks"] = marks
+                    student["total"] = total
+                    student["percentage"] = percentage
+                    student["grade"] = grade
+            
+
+
                 self.save_students()
                 print("Student Details Updated Successfully...\n")
                 return
             print("Student Not Found... :( \n")
+
+
+    # Validating a Student
+
+    def roll_exists(self, roll):
+        for student in self.students:
+            if student["roll"] == roll:
+                return True
+        return False
+
+    # Calculating Percentage
+
+    def calculate_grade(self, percentage):
+        if percentage >= 90:
+            return "A+"
+        elif percentage >= 75:
+            return "A"
+        elif percentage >= 60:
+            return "B"
+        elif percentage >= 50:
+            return "C"
+        elif percentage >= 40:
+            return "D" 
+        else:
+            return "Fail"    
 
 
 
@@ -143,5 +224,6 @@ if __name__ == "__main__":
         
 
     
+
 
 
